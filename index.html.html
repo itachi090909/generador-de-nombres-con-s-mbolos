@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador Épico de Nombres ⚡</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0f0c29, #302b63, #24243e);
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 { font-size: 2.8rem; text-shadow: 0 0 20px #0ff, 0 0 40px #0ff; }
+    input {
+      padding: 12px; width: 300px; font-size: 1.2rem; text-align: center;
+      border-radius: 10px; border: none; outline: none; margin-bottom: 20px;
+    }
+    button {
+      margin: 8px; padding: 12px 20px; font-size: 1rem; font-weight: bold;
+      border: none; border-radius: 8px;
+      background: linear-gradient(90deg, #0ff, #39ff14);
+      color: #000; cursor: pointer;
+      box-shadow: 0 0 10px #0ff, 0 0 20px #39ff14;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+    .lista { margin-top: 30px; display: grid; gap: 15px; max-width: 700px; margin-inline: auto; }
+    .item {
+      padding: 15px; border-radius: 12px; background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 12px #0ff; font-size: 1.4rem; cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .item:hover { transform: scale(1.04); background: rgba(255,255,255,0.15); }
+  </style>
+</head>
+<body>
+  <h1>⚡ Generador Épico de Nombres ⚡</h1>
+  <p>Escribe tu nombre y obtén versiones brutales:</p>
+
+  <input id="nombre" type="text" placeholder="Escribe tu nombre">
+  <br>
+  <button onclick="generar()">Generar</button>
+  <button onclick="limpiar()">Limpiar</button>
+
+  <div id="resultados" class="lista"></div>
+
+  <script>
+    const simbolos = ["★","☆","✪","☠","⚔","♛","⚡","☯","☢","✦","✧","❖","☾","☀","♚","♕","❂","🜲","♆","☄"];
+    const simbolos2 = ["░","▒","▓","▌","▐","▃","▄","▅","▆","▇","█","✶","✹","✺","✻"];
+    const rnd = arr => arr[Math.floor(Math.random()*arr.length)];
+    const sim = (arr,len=2)=>Array.from({length:len},()=>rnd(arr)).join("");
+    const reverse = str=>str.split("").reverse().join("");
+    const mayusMinus = str=>str.split("").map(l=>Math.random()>0.5?l.toUpperCase():l.toLowerCase()).join("");
+
+    const randomNeon = () => {
+      const h = Math.floor(Math.random()*360);
+      return `hsl(${h}, 100%, 60%)`;
+    };
+
+    function decorar(nombre, tipo) {
+      const base = mayusMinus(nombre);
+      switch(tipo) {
+        case 1: return `${sim(simbolos,3)} ${base} ${sim(simbolos,3)}`;
+        case 2: return `${sim(simbolos2,2)}${base}${sim(simbolos2,2)}`;
+        case 3: return `✦${base.split("").join("✦")}✦`;
+        case 4: return `${rnd(simbolos)}${reverse(base)}${rnd(simbolos)}`;
+        case 5: {
+          const c = randomNeon();
+          return `<span style="color:${c}; text-decoration:line-through;">${sim(simbolos,1)}${base}${sim(simbolos,1)}</span>`;
+        }
+        case 6: {
+          const c = randomNeon();
+          return `<span style="color:${c}; text-shadow:0 0 8px ${c},0 0 20px ${c};">${sim(simbolos,1)} ${base} ${sim(simbolos,1)}</span>`;
+        }
+        case 7: {
+          const c = randomNeon();
+          return `<span style="color:${c}; text-shadow:0 0 8px ${c},0 0 20px ${c};">${sim(simbolos,2)} ${base} ${sim(simbolos,2)}</span>`;
+        }
+        case 8: {
+          const c = randomNeon();
+          return `<span style="color:${c}; text-shadow:0 0 8px ${c},0 0 20px ${c};">${base.split("").join(" ")}</span>`;
+        }
+        default: return base;
+      }
+    }
+
+    function generar(){
+      const nombre=document.getElementById("nombre").value.trim();
+      const lista=document.getElementById("resultados");
+      lista.innerHTML="";
+      if(!nombre){lista.textContent="⚠️ Escribe un nombre primero.";return;}
+
+      for(let i=1;i<=8;i++){
+        const div=document.createElement("div");
+        div.className="item";
+        div.innerHTML=decorar(nombre,i);
+        div.addEventListener("click",()=>{
+          navigator.clipboard.writeText(div.textContent);
+          alert("¡Copiado!");
+        });
+        lista.appendChild(div);
+      }
+    }
+
+    const limpiar=()=>{
+      document.getElementById("nombre").value="";
+      document.getElementById("resultados").innerHTML="";
+    };
+  </script>
+</body>
+</html>
